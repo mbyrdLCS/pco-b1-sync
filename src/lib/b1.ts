@@ -32,6 +32,7 @@ export type B1Person = {
   campusId?: string | null;
   householdId?: string | null;
   householdRole?: string | null;
+  optedOut?: boolean;
 };
 
 export async function b1Fetch<T = unknown>(

@@ -31,6 +31,7 @@ export type NormalizedPerson = {
   membershipStatus?: string | null;
   anniversary?: string | null; // ISO datetime or null
   status?: string;
+  inactivedReason?: string | null;
   updatedAt?: string;
 };
 
@@ -158,6 +159,7 @@ function normalize(
     membershipStatus: (a.membership as string) ?? null,
     anniversary: anniversary ? `${anniversary}T00:00:00.000Z` : null,
     status: a.status as string | undefined,
+    inactivedReason: (a.inactived_reason as string) ?? null,
     updatedAt: a.updated_at as string | undefined,
   };
 }

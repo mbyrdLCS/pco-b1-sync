@@ -54,11 +54,15 @@ function toB1Person(
     anniversary: n.anniversary ?? null,
     gender: n.gender ?? null,
     maritalStatus: household?.maritalStatus ?? (n.anniversary ? "Married" : null),
-    membershipStatus: n.membershipStatus ?? null,
+    // If PCO marks the person deceased, use that. Otherwise pass whatever PCO membership says.
+    membershipStatus:
+      n.inactivedReason === "Deceased" ? "Deceased" : (n.membershipStatus ?? null),
     nametagNotes: n.medicalNotes ?? null,
     campusId: n.primaryCampusPcoId ? (campusMap[n.primaryCampusPcoId] ?? null) : null,
     householdId: household?.b1HouseholdId ?? null,
     householdRole: household?.role ?? null,
+    // Inactive PCO people (deceased, moved, etc.) should not receive any communications.
+    optedOut: n.status === "inactive" ? true : undefined,
   };
 }
 
